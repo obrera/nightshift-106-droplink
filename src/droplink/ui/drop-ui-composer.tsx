@@ -28,12 +28,12 @@ export function DropUiComposer({ drop, updateDrop }: { drop: DropPack; updateDro
   }
 
   return (
-    <section className="space-y-5 rounded-md border border-white/10 bg-slate-950/80 p-4">
+    <section className="min-w-0 space-y-5 rounded-md border border-white/10 bg-slate-950/80 p-4">
       <div>
         <h2 className="text-xl font-semibold text-white">Drop Composer</h2>
         <p className="text-sm text-slate-400">Tune the ticket identity, loot table, expiry, and claim rules.</p>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-2">
         <Field label="Drop title">
           <Input onChange={(event) => updateDrop({ ...drop, title: event.target.value })} value={drop.title} />
         </Field>
@@ -48,7 +48,7 @@ export function DropUiComposer({ drop, updateDrop }: { drop: DropPack; updateDro
         </Field>
         <Field label="Expiry">
           <select
-            className="h-7 rounded-md border border-input bg-input/30 px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+            className="h-7 w-full min-w-0 rounded-md border border-input bg-input/30 px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
             onChange={(event) => updateDrop({ ...drop, expiry: event.target.value as DropExpiry })}
             value={drop.expiry}
           >
@@ -61,7 +61,7 @@ export function DropUiComposer({ drop, updateDrop }: { drop: DropPack; updateDro
       <Field label="Drop memo">
         <Textarea onChange={(event) => updateDrop({ ...drop, memo: event.target.value })} value={drop.memo} />
       </Field>
-      <div className="space-y-3">
+      <div className="min-w-0 space-y-3">
         <div className="flex items-center justify-between gap-3">
           <div className="text-sm font-medium text-slate-200">Loot table</div>
           <Button onClick={addItem} size="sm" type="button" variant="secondary">
@@ -72,12 +72,12 @@ export function DropUiComposer({ drop, updateDrop }: { drop: DropPack; updateDro
         <div className="space-y-2">
           {drop.items.map((item) => (
             <div
-              className="grid gap-2 rounded-md border border-white/10 bg-slate-900/80 p-3 sm:grid-cols-[1fr_120px_92px_32px]"
+              className="grid min-w-0 gap-2 rounded-md border border-white/10 bg-slate-900/80 p-3 sm:grid-cols-[minmax(0,1fr)_120px_92px_32px]"
               key={item.id}
             >
               <Input onChange={(event) => updateItem(item.id, { name: event.target.value })} value={item.name} />
               <select
-                className="h-7 rounded-md border border-input bg-input/30 px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
+                className="h-7 w-full min-w-0 rounded-md border border-input bg-input/30 px-2 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring/30"
                 onChange={(event) => updateItem(item.id, { rarity: event.target.value as DropRarity })}
                 value={item.rarity}
               >
@@ -108,10 +108,10 @@ export function DropUiComposer({ drop, updateDrop }: { drop: DropPack; updateDro
           ))}
         </div>
       </div>
-      <div className="grid gap-3 sm:grid-cols-3">
+      <div className="grid min-w-0 gap-3 sm:grid-cols-3">
         {ruleOptions.map((rule) => (
           <label
-            className="flex items-center gap-3 rounded-md border border-white/10 bg-slate-900/70 p-3 text-sm text-slate-200"
+            className="flex min-w-0 items-center gap-3 rounded-md border border-white/10 bg-slate-900/70 p-3 text-sm text-slate-200"
             key={rule.value}
           >
             <Checkbox
@@ -133,7 +133,7 @@ export function DropUiComposer({ drop, updateDrop }: { drop: DropPack; updateDro
 
 function Field({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <label className="grid gap-1 text-xs font-medium text-slate-400 uppercase">
+    <label className="grid min-w-0 gap-1 text-xs font-medium text-slate-400 uppercase">
       {label}
       {children}
     </label>

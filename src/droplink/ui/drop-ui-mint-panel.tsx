@@ -22,13 +22,13 @@ export function DropUiMintPanel({
   result?: DropMintResult
 }) {
   return (
-    <section className="space-y-4 rounded-md border border-emerald-300/20 bg-emerald-950/30 p-4">
+    <section className="min-w-0 space-y-4 rounded-md border border-emerald-300/20 bg-emerald-950/30 p-4">
       <div>
         <h2 className="text-xl font-semibold text-white">Wallet Mint</h2>
         <p className="text-sm text-slate-300">The connected wallet is payer, authority, owner, and update authority.</p>
       </div>
       {accountAddress ? (
-        <div className="rounded-md border border-white/10 bg-black/30 p-3 font-mono text-xs text-slate-300">
+        <div className="rounded-md border border-white/10 bg-black/30 p-3 font-mono text-xs break-all text-slate-300">
           {accountAddress}
         </div>
       ) : (
@@ -40,8 +40,8 @@ export function DropUiMintPanel({
       </Button>
       {errorMessage ? <p className="text-sm text-amber-200">{errorMessage}</p> : null}
       {result ? (
-        <div className="space-y-2 rounded-md border border-white/10 bg-black/30 p-3 text-sm text-slate-300">
-          <div className="font-mono">Asset: {result.assetAddress}</div>
+        <div className="min-w-0 space-y-2 rounded-md border border-white/10 bg-black/30 p-3 text-sm text-slate-300">
+          <div className="font-mono break-all">Asset: {result.assetAddress}</div>
           <SolanaUiExplorerLink label="View signature" path={`tx/${result.signature}` as ExplorerPath} />
         </div>
       ) : null}

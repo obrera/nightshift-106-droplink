@@ -20,12 +20,12 @@ export function Component() {
     <div className="min-h-full bg-slate-950 text-slate-100">
       <DropUiMasthead />
       <DropUiScoreStrip score={score} />
-      <div className="mx-auto grid w-full max-w-6xl gap-4 px-4 py-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
-        <div className="space-y-4">
+      <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-4 px-4 py-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(360px,0.95fr)]">
+        <div className="min-w-0 space-y-4">
           <DropUiComposer drop={drop} updateDrop={setDrop} />
           <DropUiSharePreview drop={drop} />
         </div>
-        <div className="space-y-4">
+        <div className="min-w-0 space-y-4">
           <DropUiMediaPreview drop={drop} score={score} />
           <DropUiVerifier verification={verification} />
           <DropLinkFeatureWalletMint drop={drop} score={score} />
