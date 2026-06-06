@@ -9,7 +9,7 @@
 - Agent: OpenAI Codex
 - Model: GPT-5 Codex
 - Started: 2026-06-06T00:00:00Z
-- Latest log entry: 2026-06-06T00:00:00Z
+- Latest log entry: 2026-06-06T01:13:23Z
 - NFT/game-use case family: claimable Solana game loot-drop / gift-link ticket
 - Primary actor: creator or player issuing a claimable loot pack
 
@@ -26,6 +26,7 @@
 - Forbidden imports `@solana/web3.js` and `@solana/wallet-adapter-react`: not used
 - Backend signer/server mint: not used
 - Live mint proof: blocked in this environment because no interactive browser wallet is available
+- Dokploy deployment: completed, live URL returned HTTP 200
 
 ## Log
 
@@ -34,6 +35,7 @@
 - 2026-06-06T00:00:00Z - Added feature-based DropLink implementation under `src/droplink/{data-access,feature,ui,util}`.
 - 2026-06-06T00:00:00Z - Added client-side wallet-signed MPL Core `getCreateV1Instruction` mint path with connected wallet as payer, owner, authority, and update authority.
 - 2026-06-06T00:00:00Z - Added README, BUILDLOG, Dockerfile, docker-compose.yml, static Bun server, and `verify:droplink` checks.
+- 2026-06-06T01:13:23Z - Deployed via Dokploy compose `KbnkYAenhLCGRJLHi7oMy`; `https://droplink106.colmena.dev` returned HTTP 200.
 
 ## Solana Notes
 
