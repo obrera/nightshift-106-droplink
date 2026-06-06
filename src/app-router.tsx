@@ -8,7 +8,11 @@ export const appRouter = createBrowserRouter(
   [
     {
       children: [
-        { element: <Navigate replace to="/wallet" />, index: true },
+        { element: <Navigate replace to="/drop" />, index: true },
+        {
+          lazy: () => import('@/droplink/feature/droplink-feature'),
+          path: 'drop',
+        },
         {
           lazy: () => import('@/about/feature/about-feature'),
           path: 'about',
@@ -22,9 +26,9 @@ export const appRouter = createBrowserRouter(
           loader: (): ShellNotFoundProps => ({
             links: [
               {
-                description: 'Learn what this starter includes and how the wallet playground is organized.',
-                title: 'About',
-                to: '/about',
+                description: 'Open the DropLink forge to compose and mint a claimable game loot-drop ticket.',
+                title: 'DropLink',
+                to: '/drop',
               },
               {
                 description: 'Open the wallet screen if you were looking for connection and signing tools.',
@@ -39,6 +43,7 @@ export const appRouter = createBrowserRouter(
       element: (
         <ShellFeature
           links={[
+            { label: 'DropLink', to: '/drop' },
             { label: 'Wallet', to: '/wallet' },
             { label: 'About', to: '/about' },
           ]}
